@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>锋云科技 - 精品软件分享</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    padding:15px;
+    max-width:1200px;
+    margin:0 auto;
+    transition:0.3s;
+  }
+  :root{
+    --bg:#0a0a0a;--card:#111;--text:#e5e5e5;--sub:#888;--accent:#00ffff;--border:#222;
+  }
+  .light{
+    --bg:#fff;--card:#f7f7f7;--text:#222;--sub:#666;--accent:#008888;--border:#ddd;
+  }
+  .eye{
+    --bg:#f7f3e9;--card:#fdf6e8;--text:#3c3a33;--sub:#867f71;--accent:#c97e4c;--border:#e6dcc9;
+  }
+  .top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px;flex-wrap:wrap;}
+  .theme-btn,.eye-btn,.admin-btn{padding:6px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--border);font-size:14px;}
+  .theme-btn{background:var(--card);color:var(--accent)}
+  .eye-btn{background:var(--card);color:var(--accent)}
+  .admin-btn{background:#ff4d4f;color:#fff}
+  .search-bar{margin:15px 0;display:flex;gap:8px;}
+  #searchInput{flex:1;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;}
+  #searchBtn{padding:10px 14px;background:var(--accent);color:#000;border:none;border-radius:6px;cursor:pointer;}
+  .header{text-align:center;padding:20px 0;border-bottom:1px solid var(--border);margin-bottom:20px;}
+  .logo{font-size:32px;font-weight:bold;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:10px;}
+  .logo img{height:40px;border-radius:6px;}
+  .sub-title{font-size:14px;color:var(--sub)}
+  .notice{background:#1a1a1a;border:1px solid var(--accent);border-radius:8px;padding:10px 14px;margin-bottom:15px;font-size:14px;color:#fff;}
+  .slider{position:relative;width:100%;border-radius:10px;overflow:hidden;margin-bottom:20px;}
+  .slider-wrap{display:flex;transition:transform 0.3s;}
+  .slider-item{min-width:100%;}
+  .slider-item img{width:100%;display:block}
+  .slider-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);}
+  .dot.active{background:#fff;}
+  .ad-box{margin-bottom:20px;border-radius:8px;overflow:hidden;}
+  .ad-box img{width:100%;display:block;border-radius:8px;}
+  .ad-banner{background:var(--card);border-radius:8px;padding:15px;margin-bottom:20px;text-align:center;border:1px solid var(--border);}
+  .ad-banner h3{color:#ff6000;margin-bottom:8px}
+  .tag-box{margin-bottom:20px}
+  .category-tag{display:inline-block;padding:6px 12px;background:var(--card);color:var(--accent);border-radius:6px;margin:4px;cursor:pointer;}
+  .category-tag.active{background:var(--accent);color:var(--card);}
+  .article-list{margin-top:20px}
+  .article-item{background:var(--card);border-radius:8px;padding:18px;margin-bottom:15px;border-left:3px solid var(--accent);}
+  .article-top{background:#ff4500;color:#fff;padding:2px 6px;font-size:10px;border-radius:3px;margin-right:8px;}
+  .article-title{font-size:18px;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+  .article-title::after{content:"▼";font-size:12px;color:var(--accent)}
+  .article-title.open::after{content:"▲"}
+  .article-meta{display:flex;gap:15px;font-size:12px;color:var(--sub);margin:8px 0;flex-wrap:wrap;}
+  .article-cate{color:var(--accent)}
+  .like-btn{color:#ff4d4f;font-size:12px;cursor:pointer;}
+  .article-content{font-size:14px;color:var(--sub);display:none;padding-top:12px;border-top:1px dashed var(--border);transition: all 0.3s ease;}
+  .article-content img{max-width:100%;border-radius:6px;margin:6px 0;display:block;}
+  .article-down{display:inline-block;margin-top:12px;padding:8px 16px;background:var(--accent);color:#000;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:6px;}
+  .down-lock{background:#ff4d4f;color:#fff;}
+  .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(5px);}
+  .modal-box{background:var(--card);border-radius:10px;padding:20px;width:90%;max-width:500px;border:1px solid var(--accent);max-height:90vh;overflow-y:auto;}
+  .modal-title{color:var(--accent);text-align:center;margin-bottom:15px;font-size:18px;font-weight:bold;}
+  input,textarea,select{width:100%;padding:10px;margin:8px 0;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;}
+  input::placeholder,textarea::placeholder{color:var(--sub);}
+  .btn{padding:10px 16px;background:var(--accent);color:#000;border:none;border-radius:6px;cursor:pointer;width:100%;margin-top:10px;font-size:16px;}
+  .close{text-align:center;color:var(--sub);margin-top:15px;cursor:pointer;padding:6px 0;font-size:14px;}
+  .close:hover{color:var(--accent);}
+  .stat{text-align:center;padding:20px 0;border-top:1px solid var(--border);margin-top:30px;color:var(--sub);font-size:12px;}
+  .float-group{position:fixed;right:10px;bottom:10px;display:flex;gap:6px;z-index:9999;}
+  .float-item{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid var(--border);background:var(--card);color:var(--accent);cursor:pointer;}
+  .float-item:hover{background:var(--accent);color:var(--card);}
+  .float-item.qq{color:#12b7f5;}
+  .music-player{position:fixed;right:10px;bottom:50px;width:300px;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:12px;display:none;z-index:9998;}
+  .music-player.show{display:block;}
+  .music-info{text-align:center;margin-bottom:8px;}
+  .music-name{font-size:14px;color:var(--accent);font-weight:bold;}
+  .lyrics{font-size:12px;color:#ccc;height:16px;overflow:hidden;text-align:center;margin-top:4px;}
+  .progress{width:100%;height:4px;background:#333;border-radius:2px;margin:8px 0;cursor:pointer;}
+  .progress-bar{height:100%;width:0%;background:var(--accent);border-radius:2px;}
+  .volume{display:flex;align-items:center;gap:6px;margin:6px 0;}
+  .volume input{flex:1;height:4px;-webkit-appearance:none;background:#333;border-radius:2px;}
+  .volume input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--accent);border-radius:50%;}
+  .music-controls{display:flex;justify-content:space-around;align-items:center;margin-top:6px;}
+  .ctrl-btn{width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .ctrl-btn:hover{background:var(--accent);color:var(--card);border-color:var(--accent);}
+  .ctrl-btn.play{width:34px;height:34px;font-size:14px;}
+  .music-list{max-height:110px;overflow-y:auto;margin-top:10px;border-top:1px solid #222;padding-top:8px;}
+  .music-item{padding:5px 8px;font-size:12px;color:#ccc;cursor:pointer;border-radius:4px;}
+  .music-item:hover{background:#222;color:var(--accent);}
+  .music-item.active{color:var(--accent);background:var(--accent/20);border-left:2px solid var(--accent);}
+  .comment-box{margin-top:15px;padding-top:15px;border-top:1px dashed var(--border);}
+  .comment-input{display:flex;gap:8px;margin-bottom:10px;}
+  .comment-input input{flex:1;padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px;}
+  .comment-btn{padding:6px 10px;background:var(--accent);color:#000;border:none;border-radius:6px;cursor:pointer;font-size:12px;}
+  .comment-item{font-size:12px;padding:4px 0;color:var(--sub);border-bottom:1px solid #222;margin-bottom:4px;}
+  .comment-name{color:var(--accent);margin-right:6px;font-weight:bold;}
+  .admin-bar{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .admin-btn-sm{font-size:12px;padding:3px 6px;background:var(--accent);color:#000;border:none;border-radius:4px;cursor:pointer;}
+  .admin-btn-sm.red{background:#ff4d4f;color:#fff;}
+  .upload-btn{background:var(--accent);color:#000;padding:6px 10px;border-radius:6px;cursor:pointer;border:none;margin:5px 0;font-size:14px;}
+</style>
+<!-- 引入微信云开发前端SDK -->
+<script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+<script src="https://res.wx.qq.com/open/cloudbase/1.1.0/cloud.js"></script>
+</head>
+<body>
+<div class="top-bar">
+  <button class="theme-btn" id="themeBtn">日间模式</button>
+  <button class="eye-btn" id="eyeBtn">护眼模式</button>
+  <button class="admin-btn" id="adminBtn">后台管理</button>
+</div>
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="搜索文章标题...">
+  <button id="searchBtn">搜索</button>
+</div>
+<div class="header">
+  <div class="logo" id="logoText">锋云科技</div>
+  <div class="sub-title">专注精品软件 | 实用工具 | 每日更新 | 免费分享</div>
+</div>
+<div id="notice" class="notice">加载中...</div>
+<div class="slider" id="slider">
+  <div class="slider-wrap" id="sliderWrap"></div>
+  <div class="slider-dots" id="sliderDots"></div>
+</div>
+<div id="topAd" class="ad-box" style="display:none;"></div>
+<div class="ad-banner">
+  <h3>📢 锋云科技专属福利</h3>
+  <p>免费影视、短剧、实用工具每日更新</p>
+</div>
+<div id="middleAd" class="ad-box" style="display:none;margin-bottom:20px;"></div>
+<div class="tag-box">
+  <span class="category-tag active" onclick="filterCate('全部')">全部</span>
+  <span class="category-tag" onclick="filterCate('媒体影音')">媒体影音</span>
+  <span class="category-tag" onclick="filterCate('系统工具')">系统工具</span>
+  <span class="category-tag" onclick="filterCate('图像处理')">图像处理</span>
+  <span class="category-tag" onclick="filterCate('办公笔记')">办公笔记</span>
+  <span class="category-tag" onclick="filterCate('网络工具')">网络工具</span>
+  <span class="category-tag" onclick="filterCate('手机软件')">手机软件</span>
+  <span class="category-tag" onclick="filterCate('电视软件')">电视软件</span>
+  <span class="category-tag" onclick="filterCate('网站书签')">网站书签</span>
+  <span class="category-tag" onclick="filterCate('学习资料')">学习资料</span>
+  <span class="category-tag" onclick="filterCate('新闻吃瓜')">新闻吃瓜</span>
+</div>
+<div class="article-list" id="articleList"></div>
+<div id="bottomAd" class="ad-box" style="display:none;margin-top:20px;"></div>
+<div class="stat">
+  © 2026 锋云科技 仅供学习使用 | 禁止商用<br>
+  总访问量：<span id="pv">0</span> 次
+</div>
+<!-- 登录 -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <div class="modal-title">管理员登录</div>
+    <input type="password" id="loginPwd" placeholder="请输入管理员密码">
+    <button class="btn" onclick="adminLogin()">登录</button>
+    <div class="close" onclick="closeModal('loginModal')">取消</div>
+  </div>
+</div>
+<!-- 发布文章（10张图） -->
+<div class="modal" id="postModal">
+  <div class="modal-box">
+    <div class="modal-title" id="postTitle">发布新文章</div>
+    <input type="hidden" id="editId">
+    <input type="text" id="title" placeholder="文章标题（必填）">
+    <select id="cate">
+      <option>媒体影音</option><option>系统工具</option><option>图像处理</option>
+      <option>办公笔记</option><option>网络工具</option><option>手机软件</option>
+      <option>电视软件</option><option>网站书签</option><option>学习资料</option><option>新闻吃瓜</option>
+    </select>
+    <button class="upload-btn" onclick="uploadAndSet('img1')">上传图片1</button>
+    <input type="text" id="img1" placeholder="图片1 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img2')">上传图片2</button>
+    <input type="text" id="img2" placeholder="图片2 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img3')">上传图片3</button>
+    <input type="text" id="img3" placeholder="图片3 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img4')">上传图片4</button>
+    <input type="text" id="img4" placeholder="图片4 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img5')">上传图片5</button>
+    <input type="text" id="img5" placeholder="图片5 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img6')">上传图片6</button>
+    <input type="text" id="img6" placeholder="图片6 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img7')">上传图片7</button>
+    <input type="text" id="img7" placeholder="图片7 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img8')">上传图片8</button>
+    <input type="text" id="img8" placeholder="图片8 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img9')">上传图片9</button>
+    <input type="text" id="img9" placeholder="图片9 Base64地址">
+    <button class="upload-btn" onclick="uploadAndSet('img10')">上传图片10</button>
+    <input type="text" id="img10" placeholder="图片10 Base64地址">
+    <textarea id="content" rows="4" placeholder="文章内容（必填）"></textarea>
+    <input type="text" id="link" placeholder="下载链接">
+    <input type="text" id="pwd" placeholder="下载密码（留空不加密）">
+    <button class="btn" onclick="savePost()">确认发布</button>
+    <div class="close" onclick="closeModal('postModal')">取消</div>
+  </div>
+</div>
+<!-- 轮播广告 -->
+<div class="modal" id="adModal">
+  <div class="modal-box">
+    <div class="modal-title">设置轮播广告（3张）</div>
+    <button class="upload-btn" onclick="uploadAndSet('ad1')">上传广告1</button>
+    <input type="text" id="ad1" placeholder="广告1 Base64地址">
+    <input type="text" id="link1" placeholder="广告1跳转链接">
+    <button class="upload-btn" onclick="uploadAndSet('ad2')">上传广告2</button>
+    <input type="text" id="ad2" placeholder="广告2 Base64地址">
+    <input type="text" id="link2" placeholder="广告2跳转链接">
+    <button class="upload-btn" onclick="uploadAndSet('ad3')">上传广告3</button>
+    <input type="text" id="ad3" placeholder="广告3 Base64地址">
+    <input type="text" id="link3" placeholder="广告3跳转链接">
+    <button class="btn" onclick="saveSlider()">保存轮播广告</button>
+    <div class="close" onclick="closeModal('adModal')">取消</div>
+  </div>
+</div>
+<!-- 广告管理 -->
+<div class="modal" id="adManageModal">
+  <div class="modal-box">
+    <div class="modal-title">广告管理</div>
+    <button class="upload-btn" onclick="uploadAndSet('topAdImg')">上传顶部广告</button>
+    <input type="text" id="topAdImg" placeholder="顶部广告Base64地址">
+    <input type="text" id="topAdLink" placeholder="顶部广告跳转链接">
+    <button class="upload-btn" onclick="uploadAndSet('middleAdImg')">上传中部广告</button>
+    <input type="text" id="middleAdImg" placeholder="中部广告Base64地址">
+    <input type="text" id="middleAdLink" placeholder="中部广告跳转链接">
+    <button class="upload-btn" onclick="uploadAndSet('bottomAdImg')">上传底部广告</button>
+    <input type="text" id="bottomAdImg" placeholder="底部广告Base64地址">
+    <input type="text" id="bottomAdLink" placeholder="底部广告跳转链接">
+    <button class="btn" onclick="saveAllAd()">保存广告</button>
+    <div class="close" onclick="closeModal('adManageModal')">关闭</div>
+  </div>
+</div>
+<!-- LOGO设置 -->
+<div class="modal" id="logoModal">
+  <div class="modal-box">
+    <div class="modal-title">设置LOGO</div>
+    <button class="upload-btn" onclick="uploadAndSet('logoUrl')">上传LOGO</button>
+    <input type="text" id="logoUrl" placeholder="LOGO Base64地址">
+    <button class="btn" onclick="saveLogo()">保存LOGO</button>
+    <div class="close" onclick="closeModal('logoModal')">关闭</div>
+  </div>
+</div>
+<!-- 音乐管理 -->
+<div class="modal" id="musicModal">
+  <div class="modal-box">
+    <div class="modal-title">音乐管理</div>
+    <input type="text" id="musicName" placeholder="歌曲名">
+    <input type="text" id="musicUrl" placeholder="MP3直链地址">
+    <button class="btn" onclick="saveMusic()">添加歌曲</button>
+    <div id="musicListAdmin" style="margin-top:15px;max-height:200px;overflow-y:auto;"></div>
+    <div class="close" onclick="closeModal('musicModal')">关闭</div>
+  </div>
+</div>
+<!-- 公告设置 -->
+<div class="modal" id="noticeModal">
+  <div class="modal-box">
+    <div class="modal-title">设置首页公告</div>
+    <input type="text" id="noticeText" placeholder="请输入公告内容">
+    <button class="btn" onclick="saveNotice()">保存公告</button>
+    <div class="close" onclick="closeModal('noticeModal')">关闭</div>
+  </div>
+</div>
+<!-- 备份管理 -->
+<div class="modal" id="backupModal">
+  <div class="modal-box">
+    <div class="modal-title">数据备份与还原</div>
+    <button class="btn" onclick="exportBackup()">一键备份数据</button>
+    <button class="btn" onclick="importBackup()">一键还原数据</button>
+    <button class="btn" onclick="autoBackupToggle()">自动备份：<span id="autoStatus">关闭</span></button>
+    <div class="close" onclick="closeModal('backupModal')">关闭</div>
+  </div>
+</div>
+<!-- 后台菜单 -->
+<div class="modal" id="adminMenuModal">
+  <div class="modal-box">
+    <div class="modal-title">后台管理中心</div>
+    <button class="btn" onclick="showPostModal()">发布新文章</button>
+    <button class="btn" onclick="showAdModal()">轮播广告设置</button>
+    <button class="btn" onclick="showAdManageModal()">顶部/中部/底部广告</button>
+    <button class="btn" onclick="showLogoModal()">网站LOGO设置</button>
+    <button class="btn" onclick="showMusicModal()">背景音乐管理</button>
+    <button class="btn" onclick="showNoticeModal()">首页公告设置</button>
+    <button class="btn" onclick="showBackupModal()">数据备份还原</button>
+    <div class="close" onclick="closeModal('adminMenuModal')">退出后台</div>
+  </div>
+</div>
+<!-- 悬浮按钮 -->
+<div class="float-group">
+  <div class="float-item qq" onclick="window.open('https://qm.qq.com/cgi-bin/qm/qr?k=807080747&noverify=1','_blank')">QQ</div>
+  <div class="float-item" onclick="togglePlayer()">🎵</div>
+</div>
+<div class="music-player" id="musicPlayer">
+  <div class="music-info">
+    <div class="music-name" id="musicName">加载中...</div>
+    <div class="lyrics" id="lyrics">—— 锋云音乐 ——</div>
+  </div>
+  <div class="progress" id="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="volume">
+    <span>🔊</span>
+    <input type="range" id="volumeCtrl" min="0" max="100" value="80">
+  </div>
+  <div class="music-controls">
+    <div class="ctrl-btn" id="prev">⏮</div>
+    <div class="ctrl-btn play" id="playBtn">▶</div>
+    <div class="ctrl-btn" id="nextBtn">⏭</div>
+    <div class="ctrl-btn" id="randomBtn">🔀</div>
+  </div>
+  <div class="music-list" id="musicList"></div>
+</div>
+<audio id="audio" preload="auto">
+
+<script>
+// ########## 微信云开发环境ID ##########
+const CLOUD_ENV = "cloud1-0gcizitz21827c8d";
+// 初始化云开发
+if (typeof wx !== 'undefined' && wx.cloud) {
+  wx.cloud.init({
+    env: CLOUD_ENV,
+    traceUser: true
+  });
+}
+const db = wx.cloud ? wx.cloud.database() : null;
+const _ = db ? db.command : null;
+// ######################################
+const ADMIN_PASSWORD = "749825";
+let isAdmin = false;
+let currentCate = "全部";
+let searchKeyword = "";
+let audio = document.getElementById("audio");
+let musics = [];
+let currentIndex = 0;
+let playing = false;
+let randomMode = false;
+const defaultMusics = [
+  {name:"稻香 - 周杰伦", url:"https://music.163.com/song/media/outer/url?id=139734.mp3"},
+  {name:"七里香 - 周杰伦", url:"https://music.163.com/song/media/outer/url?id=139774.mp3"},
+  {name:"孤勇者 - 陈奕迅", url:"https://music.163.com/song/media/outer/url?id=1868551030.mp3"},
+  {name:"告白气球 - 周杰伦", url:"https://music.163.com/song/media/outer/url?id=436514312.mp3"},
+  {name:"体面 - 于文文", url:"https://music.163.com/song/media/outer/url?id=518885818.mp3"}
+];
+
+// ========== 核心修复：后台管理点击事件 ==========
+document.getElementById("adminBtn").onclick = function() {
+  showAdmin();
+};
+// ========== 修复结束 ==========
+
+// 文章展开/收起通用函数
+function toggleArticle(el) {
+  el.classList.toggle("open");
+  const content = el.nextElementSibling.nextElementSibling;
+  if (content) content.style.display = content.style.display === "block" ? "none" : "block";
+}
+
+// 本地上传转Base64
+function uploadAndSet(inputId) {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "image/*";
+  inp.onchange = function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      document.getElementById(inputId).value = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+// 访问统计
+function addPV(){
+  let pv = Number(localStorage.getItem("pv")||0)+1;
+  localStorage.setItem("pv",pv);
+  document.getElementById("pv").innerText = pv;
+}
+
+// 公告
+function loadNotice(){
+  let n = localStorage.getItem("notice")||"欢迎来到锋云科技资源站！每日更新精品软件资源~";
+  document.getElementById("notice").innerText = "📢 "+n;
+}
+function saveNotice(){
+  const noticeText = document.getElementById("noticeText").value.trim();
+  if(!noticeText) return alert("公告内容不能为空！");
+  localStorage.setItem("notice", noticeText);
+  // 同步到云数据库
+  if(db) {
+    db.collection("notice").doc("notice001").set({data:{content:noticeText}}).catch(e=>{});
+  }
+  alert("公告保存成功！");
+  loadNotice();
+  closeModal("noticeModal");
+}
+function showNoticeModal(){
+  closeAllModal();
+  document.getElementById("noticeText").value = localStorage.getItem("notice")||"";
+  document.getElementById("noticeModal").style.display = "flex";
+}
+
+// LOGO
+function loadLogo(){
+  let u = localStorage.getItem("logo");
+  if(u && u.startsWith('data:')){
+    document.getElementById("logoText").innerHTML = `<img src="${u}" alt="LOGO"> 锋云科技`;
+  }else{
+    document.getElementById("logoText").innerText = "锋云科技";
+  }
+}
+function saveLogo(){
+  const logoUrl = document.getElementById("logoUrl").value.trim();
+  localStorage.setItem("logo", logoUrl);
+  // 同步到云数据库
+  if(db) {
+    db.collection("logo").doc("logo001").set({data:{url:logoUrl}}).catch(e=>{});
+  }
+  alert("LOGO保存成功！");
+  loadLogo();
+  closeModal("logoModal");
+}
+function showLogoModal(){
+  closeAllModal();
+  document.getElementById("logoUrl").value = localStorage.getItem("logo")||"";
+  document.getElementById("logoModal").style.display = "flex";
+}
+
+// 广告管理
+function loadAllAd(){
+  let top = JSON.parse(localStorage.getItem("topAd")||'{}');
+  let middle = JSON.parse(localStorage.getItem("middleAd")||'{}');
+  let bottom = JSON.parse(localStorage.getItem("bottomAd")||'{}');
+  if(top.img && top.img.startsWith('data:')){
+    document.getElementById("topAd").innerHTML=`<a href="${top.link||'#'}" target="_blank"><img src="${top.img}"></a>`;
+    document.getElementById("topAd").style.display="block";
+  }
+  if(middle.img && middle.img.startsWith('data:')){
+    document.getElementById("middleAd").innerHTML=`<a href="${middle.link||'#'}" target="_blank"><img src="${middle.img}"></a>`;
+    document.getElementById("middleAd").style.display="block";
+  }
+  if(bottom.img && bottom.img.startsWith('data:')){
+    document.getElementById("bottomAd").innerHTML=`<a href="${bottom.link||'#'}" target="_blank"><img src="${bottom.img}"></a>`;
+    document.getElementById("bottomAd").style.display="block";
+  }
+}
+function saveAllAd(){
+  const topAd = {img:document.getElementById("topAdImg").value.trim(),link:document.getElementById("topAdLink").value.trim()};
+  const middleAd = {img:document.getElementById("middleAdImg").value.trim(),link:document.getElementById("middleAdLink").value.trim()};
+  const bottomAd = {img:document.getElementById("bottomAdImg").value.trim(),link:document.getElementById("bottomAdLink").value.trim()};
+  localStorage.setItem("topAd",JSON.stringify(topAd));
+  localStorage.setItem("middleAd",JSON.stringify(middleAd));
+  localStorage.setItem("bottomAd",JSON.stringify(bottomAd));
+  // 同步到云数据库
+  if(db) {
+    db.collection("ad").doc("ad001").set({data:{topAd,middleAd,bottomAd}}).catch(e=>{});
+  }
+  alert("广告保存成功！");
+  loadAllAd();
+  closeModal("adManageModal");
+}
+function showAdManageModal(){
+  closeAllModal();
+  let top=JSON.parse(localStorage.getItem("topAd")||'{}');
+  let mid=JSON.parse(localStorage.getItem("middleAd")||'{}');
+  let bot=JSON.parse(localStorage.getItem("bottomAd")||'{}');
+  document.getElementById("topAdImg").value=top.img||"";
+  document.getElementById("topAdLink").value=top.link||"";
+  document.getElementById("middleAdImg").value=mid.img||"";
+  document.getElementById("middleAdLink").value=mid.link||"";
+  document.getElementById("bottomAdImg").value=bot.img||"";
+  document.getElementById("bottomAdLink").value=bot.link||"";
+  document.getElementById("adManageModal").style.display="flex";
+}
+
+// 备份
+function exportBackup(){
+  let data = {};
+  for(let i=0;i<localStorage.length;i++){
+    let k=localStorage.key(i);
+    data[k]=localStorage.getItem(k);
+  }
+  let blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="锋云科技备份_"+new Date().getTime()+".json";
+  a.click();
+  // 同步备份到云存储
+  if(wx && wx.cloud) {
+    const fileContent = new Blob([JSON.stringify(data)], {type: 'application/json'});
+    wx.cloud.uploadFile({
+      cloudPath: "backup/"+new Date().getTime()+".json",
+      fileContent: fileContent
+    }).catch(e=>{});
+  }
+}
+function importBackup(){
+  let i=document.createElement("input");
+  i.type="file";
+  i.accept=".json";
+  i.onchange=e=>{
+    let f=e.target.files[0];
+    if(!f)return;
+    let r=new FileReader();
+    r.onload=e=>{
+      try{
+        let d=JSON.parse(e.target.result);
+        for(let k in d){localStorage.setItem(k,d[k]);}
+        alert("数据还原成功！页面将刷新");
+        window.location.reload();
+      }catch(e){
+        alert("备份文件格式错误！");
+      }
+    };
+    r.readAsText(f);
+  };
+  i.click();
+}
+function autoBackupToggle(){
+  let s=!localStorage.getItem("autoBackup");
+  localStorage.setItem("autoBackup",s?"1":"");
+  document.getElementById("autoStatus").innerText=s?"开启":"关闭";
+  if(s){
+    setInterval(()=>{exportBackup()},86400000);
+    alert("已开启每日自动备份！");
+  }else{
+    alert("已关闭每日自动备份！");
+  }
+}
+function showBackupModal(){
+  closeAllModal();
+  document.getElementById("autoStatus").innerText=localStorage.getItem("autoBackup")?"开启":"关闭";
+  document.getElementById("backupModal").style.display="flex";
+}
+
+// 点赞
+function like(id){
+  let likes=JSON.parse(localStorage.getItem("likes")||"{}");
+  if(likes[id])return alert("你已经点过赞啦～");
+  likes[id]=1;
+  localStorage.setItem("likes",JSON.stringify(likes));
+  // 同步到云数据库
+  if(db) {
+    db.collection("likes").doc("like001").set({data:likes}).catch(e=>{});
+  }
+  render();
+}
+function getLike(id){
+  let likes=JSON.parse(localStorage.getItem("likes")||"{}");
+  return likes[id]?1:0;
+}
+
+// 下载加密
+function checkPwd(p){
+  if(!p)return true;
+  let i = prompt("请输入下载密码：");
+  return i==p;
+}
+
+// 模式切换
+const themeBtn = document.getElementById("themeBtn");
+const eyeBtn = document.getElementById("eyeBtn");
+themeBtn.onclick = () => {
+  document.body.classList.remove("eye");
+  document.body.classList.toggle("light");
+  themeBtn.innerText = document.body.classList.contains("light") ? "夜间模式" : "日间模式";
+}
+eyeBtn.onclick = () => {
+  document.body.classList.remove("light");
+  document.body.classList.toggle("eye");
+  eyeBtn.innerText = document.body.classList.contains("eye") ? "正常模式" : "护眼模式";
+}
+
+// 搜索
+function doSearch(){
+  searchKeyword = document.getElementById("searchInput").value.trim().toLowerCase();
+  render();
+}
+document.getElementById("searchBtn").onclick = doSearch;
+document.getElementById("searchInput").onkeyup = e => { 
+  if(e.key === "Enter") doSearch();
+}
+
+// 文章
+function getPosts(){
+  return JSON.parse(localStorage.getItem("posts")||"[]");
+}
+function savePosts(p){
+  localStorage.setItem("posts",JSON.stringify(p));
+  // 同步到云数据库
+  if(db) {
+    db.collection("posts").doc("posts001").set({data:p}).catch(e=>{});
+  }
+}
+
+// 音乐
+function getMusics(){
+  let m = JSON.parse(localStorage.getItem("musics") || "[]");
+  if(m.length === 0) m = defaultMusics;
+  return m;
+}
+function saveMusics(m){
+  localStorage.setItem("musics",JSON.stringify(m));
+  // 同步到云数据库
+  if(db) {
+    db.collection("musics").doc("musics001").set({data:m}).catch(e=>{});
+  }
+}
+
+// 播放器
+function loadMusics(){
+  musics = getMusics();
+  renderMusicList();
+  if(musics.length > 0) loadSong(0);
+}
+function loadSong(index){
+  currentIndex = index;
+  let song = musics[index];
+  audio.src = song.url;
+  document.getElementById("musicName").innerText = song.name;
+  document.getElementById("lyrics").innerText = "♪ " + song.name + " ♪";
+  renderMusicList();
+}
+function togglePlay(){
+  if(musics.length === 0) return alert("暂无音乐，请先添加～");
+  if(playing){ 
+    audio.pause(); 
+    document.getElementById("playBtn").innerText = "▶"; 
+  }else{ 
+    audio.play(); 
+    document.getElementById("playBtn").innerText = "⏸"; 
+  }
+  playing = !playing;
+}
+function prev(){
+  currentIndex = randomMode ? Math.floor(Math.random()*musics.length) : (currentIndex-1 <0 ? musics.length-1 : currentIndex-1);
+  loadSong(currentIndex); 
+  audio.play(); 
+  playing=true; 
+  document.getElementById("playBtn").innerText="⏸";
+}
+function next(){
+  currentIndex = randomMode ? Math.floor(Math.random()*musics.length) : (currentIndex+1 >= musics.length ? 0 : currentIndex+1);
+  loadSong(currentIndex); 
+  audio.play(); 
+  playing=true; 
+  document.getElementById("playBtn").innerText="⏸";
+}
+function toggleRandom(){
+  randomMode = !randomMode;
+  document.getElementById("randomBtn").style.background = randomMode ? "var(--accent)" : "var(--card)";
+  document.getElementById("randomBtn").style.color = randomMode ? "#000" : "var(--accent)";
+}
+function renderMusicList(){
+  let list = document.getElementById("musicList");
+  list.innerHTML = "";
+  musics.forEach((m,idx)=>{
+    let div = document.createElement("div");
+    div.className = "music-item" + (idx == currentIndex ? " active" : "");
+    div.innerText = m.name;
+    div.onclick = () => { 
+      loadSong(idx); 
+      audio.play(); 
+      playing=true; 
+      document.getElementById("playBtn").innerText="⏸"; 
+    };
+    list.appendChild(div);
+  });
+}
+audio.ontimeupdate = () => {
+  if(!audio.duration) return;
+  let per = (audio.currentTime / audio.duration) *100;
+  document.getElementById("progressBar").style.width = per + "%";
+};
+document.getElementById("progress").onclick = (e) => {
+  if(!audio.duration) return;
+  let r = e.target.getBoundingClientRect();
+  let p = (e.clientX - r.left)/r.width;
+  audio.currentTime = p * audio.duration;
+};
+document.getElementById("volumeCtrl").oninput = () => {
+  audio.volume = document.getElementById("volumeCtrl").value / 100;
+};
+audio.onended = next;
+document.getElementById("prev").onclick = prev;
+document.getElementById("playBtn").onclick = togglePlay;
+document.getElementById("nextBtn").onclick = next;
+document.getElementById("randomBtn").onclick = toggleRandom;
+function togglePlayer(){
+  document.getElementById("musicPlayer").classList.toggle("show");
+}
+
+// 音乐后台
+function showMusicModal(){ 
+  closeAllModal(); 
+  renderMusicAdmin(); 
+  document.getElementById("musicModal").style.display="flex"; 
+}
+function renderMusicAdmin(){
+  let list = document.getElementById("musicListAdmin");
+  let data = getMusics();
+  list.innerHTML = "";
+  if(data.length === 0){
+    list.innerHTML = `<div style="text-align:center;color:var(--sub);padding:10px;">暂无音乐，点击添加</div>`;
+    return;
+  }
+  data.forEach((m,idx)=>{
+    list.innerHTML += `
+      <div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #333;align-items:center;">
+        <span style="color:#ccc;font-size:12px;">${m.name}</span>
+        <button onclick="delMusic(${idx})" style="background:#ff4d4f;color:#fff;border:none;border-radius:4px;padding:3px 6px;font-size:10px;">删除</button>
+      </div>`;
+  });
+}
+function saveMusic(){
+  let name = document.getElementById("musicName").value.trim();
+  let url = document.getElementById("musicUrl").value.trim();
+  if(!name||!url)return alert("歌曲名和链接不能为空！");
+  let m = getMusics();
+  m.push({name,url});
+  saveMusics(m);
+  renderMusicAdmin();
+  document.getElementById("musicName").value="";
+  document.getElementById("musicUrl").value="";
+  loadMusics();
+  alert("歌曲添加成功！");
+}
+function delMusic(idx){
+  if(!confirm("确定要删除这首歌吗？")) return;
+  let m = getMusics();
+  m.splice(idx,1);
+  saveMusics(m);
+  renderMusicAdmin();
+  loadMusics();
+}
+
+// 轮播
+function saveSlider(){
+  const data = {
+    ad1: document.getElementById("ad1").value.trim(),
+    link1: document.getElementById("link1").value.trim(),
+    ad2: document.getElementById("ad2").value.trim(),
+    link2: document.getElementById("link2").value.trim(),
+    ad3: document.getElementById("ad3").value.trim(),
+    link3: document.getElementById("link3").value.trim()
+  };
+  localStorage.setItem("slider", JSON.stringify(data));
+  // 同步到云数据库
+  if(db) {
+    db.collection("slider").doc("slider001").set({data:data}).catch(e=>{});
+  }
+  alert("轮播广告保存成功！");
+  closeModal("adModal");
+  loadSlider();
+}
+function loadSlider(){
+  const s = JSON.parse(localStorage.getItem("slider") || "{}");
+  const wrap = document.getElementById("sliderWrap");
+  const dots = document.getElementById("sliderDots");
+  wrap.innerHTML = ""; 
+  dots.innerHTML = "";
+  let list = [];
+  if(s.ad1 && s.ad1.startsWith('data:')) list.push({img:s.ad1, link:s.link1});
+  if(s.ad2 && s.ad2.startsWith('data:')) list.push({img:s.ad2, link:s.link2});
+  if(s.ad3 && s.ad3.startsWith('data:')) list.push({img:s.ad3, link:s.link3});
+  if(list.length === 0){ 
+    document.getElementById("slider").style.display = "none"; 
+    return; 
+  }
+  document.getElementById("slider").style.display = "block";
+  list.forEach((item,i)=>{
+    const dot = document.createElement("div");
+    dot.className = "dot" + (i === 0 ? " active" : "");
+    dot.onclick = () => switchSlider(i);
+    dots.appendChild(dot);
+    if(item.link){
+      wrap.innerHTML += `<div class="slider-item"><a href="${item.link}" target="_blank"><img src="${item.img}" alt="广告${i+1}"></a></div>`;
+    }else{
+      wrap.innerHTML += `<div class="slider-item"><img src="${item.img}" alt="广告${i+1}"></div>`;
+    }
+  });
+  // 自动轮播
+  let si = 0;
+  setInterval(()=>{
+    si++; 
+    if(si >= list.length) si = 0;
+    switchSlider(si);
+  }, 3500);
+}
+function switchSlider(index) {
+  const sliderWrap = document.getElementById("sliderWrap");
+  const dots = document.querySelectorAll(".dot");
+  sliderWrap.style.transform = `translateX(-${index * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle("active", i === index));
+}
+function showAdModal(){
+  closeAllModal();
+  const s = JSON.parse(localStorage.getItem("slider") || "{}");
+  document.getElementById("ad1").value = s.ad1 || "";
+  document.getElementById("link1").value = s.link1 || "";
+  document.getElementById("ad2").value = s.ad2 || "";
+  document.getElementById("link2").value = s.link2 || "";
+  document.getElementById("ad3").value = s.ad3 || "";
+  document.getElementById("link3").value = s.link3 || "";
+  document.getElementById("adModal").style.display="flex";
+}
+
+// 发布文章（10图）
+function showPostModal(id=null){
+  closeAllModal();
+  document.getElementById("editId").value = id || "";
+  document.getElementById("postTitle").innerText = id ? "编辑文章" : "发布新文章";
+  if(id){
+    let posts = getPosts();
+    let p = posts.find(x=>x.id==id);
+    if(p){
+      document.getElementById("title").value = p.title || "";
+      document.getElementById("cate").value = p.cate || "媒体影音";
+      document.getElementById("img1").value = p.img1||"";
+      document.getElementById("img2").value = p.img2||"";
+      document.getElementById("img3").value = p.img3||"";
+      document.getElementById("img4").value = p.img4||"";
+      document.getElementById("img5").value = p.img5||"";
+      document.getElementById("img6").value = p.img6||"";
+      document.getElementById("img7").value = p.img7||"";
+      document.getElementById("img8").value = p.img8||"";
+      document.getElementById("img9").value = p.img9||"";
+      document.getElementById("img10").value = p.img10||"";
+      document.getElementById("content").value = p.content || "";
+      document.getElementById("link").value = p.link || "";
+      document.getElementById("pwd").value = p.pwd||"";
+    }
+  }else{
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+    document.getElementById("link").value = "";
+    document.getElementById("pwd").value = "";
+    for(let i=1;i<=10;i++){
+      document.getElementById(`img${i}`).value = "";
+    }
+  }
+  document.getElementById("postModal").style.display="flex";
+}
+function savePost(){
+  let id = document.getElementById("editId").value;
+  let title = document.getElementById("title").value.trim();
+  let cate = document.getElementById("cate").value;
+  let content = document.getElementById("content").value.trim();
+  let link = document.getElementById("link").value.trim();
+  let pwd = document.getElementById("pwd").value.trim();
+  if(!title || !content){ 
+    alert("标题和内容不能为空！"); 
+    return; 
+  }
+  let posts = getPosts();
+  let postData = {
+    title, cate, content, link, pwd,
+    img1:document.getElementById("img1").value.trim(),
+    img2:document.getElementById("img2").value.trim(),
+    img3:document.getElementById("img3").value.trim(),
+    img4:document.getElementById("img4").value.trim(),
+    img5:document.getElementById("img5").value.trim(),
+    img6:document.getElementById("img6").value.trim(),
+    img7:document.getElementById("img7").value.trim(),
+    img8:document.getElementById("img8").value.trim(),
+    img9:document.getElementById("img9").value.trim(),
+    img10:document.getElementById("img10").value.trim(),
+    time:new Date().toLocaleString()
+  };
+  if(id){
+    let idx = posts.findIndex(x=>x.id==id);
+    posts[idx] = {...posts[idx], ...postData};
+  }else{
+    posts.unshift({
+      id:Date.now(), 
+      top:false,
+      comments:[],
+      ...postData
+    });
+  }
+  savePosts(posts);
+  alert(id?"文章编辑成功！":"文章发布成功！");
+  closeModal("postModal");
+  render();
+}
+
+// 置顶、编辑、删除
+function setTop(id){
+  let posts = getPosts();
+  let idx = posts.findIndex(x=>x.id==id);
+  posts[idx].top = !posts[idx].top;
+  savePosts(posts);
+  render();
+  alert(posts[idx].top?"文章置顶成功！":"取消置顶成功！");
+}
+function edit(id){ 
+  showPostModal(id); 
+}
+function delPost(id){
+  if(!confirm("确定要删除这篇文章吗？删除后不可恢复！")) return;
+  savePosts(getPosts().filter(x=>x.id!=id));
+  render();
+  alert("文章删除成功！");
+}
+
+// 评论
+function addComment(id){
+  let input = document.getElementById(`comment_${id}`);
+  let text = input.value.trim();
+  if(!text) return alert("评论内容不能为空！");
+  let posts = getPosts();
+  let p = posts.find(x=>x.id==id);
+  p.comments = p.comments || [];
+  p.comments.push({name:"游客",text,time:new Date().toLocaleString()});
+  savePosts(posts);
+  input.value = "";
+  render();
+}
+
+// 渲染文章列表
+function render(){
+  let list = document.getElementById("articleList");
+  let posts = getPosts();
+  // 搜索筛选
+  if(searchKeyword) posts = posts.filter(p=>p.title.toLowerCase().includes(searchKeyword));
+  // 分类筛选
+  if(currentCate !== "全部") posts = posts.filter(p=>p.cate === currentCate);
+  // 置顶优先排序
+  posts.sort((a,b)=> (b.top||0) - (a.top||0));
+  list.innerHTML = "";
+  if(posts.length === 0){ 
+    list.innerHTML = `<div style="text-align:center;padding:30px;color:var(--sub);font-size:14px;">暂无文章，快去后台发布吧～</div>`; 
+    return; 
+  }
+  posts.forEach(p=>{
+    let item = document.createElement("div");
+    item.className = "article-item";
+    let topTag = p.top ? `<span class="article-top">置顶</span>` : "";
+    let likeNum = getLike(p.id);
+    // 管理员操作栏
+    let adminBar = isAdmin ? `
+      <div class="admin-bar">
+        <button class="admin-btn-sm" onclick="event.stopPropagation();setTop(${p.id})">${p.top?"取消置顶":"置顶"}</button>
+        <button class="admin-btn-sm" onclick="event.stopPropagation();edit(${p.id})">编辑</button>
+        <button class="admin-btn-sm red" onclick="event.stopPropagation();delPost(${p.id})">删除</button>
+      </div>
+    ` : "";
+    // 拼接图片（只显示Base64格式）
+    let imgs = "";
+    for(let i=1;i<=10;i++){
+      let imgUrl = p[`img${i}`];
+      if(imgUrl && imgUrl.startsWith('data:')){
+        imgs += `<img src="${imgUrl}" alt="文章图片${i}">`;
+      }
+    }
+    // 下载按钮
+    let downBtn = "";
+    if(p.link){
+      if(p.pwd){
+        downBtn = `<button class="article-down down-lock" onclick="checkPwd('${p.pwd}')&&window.open('${p.link}')">加密下载</button>`;
+      }else{
+        downBtn = `<a href="${p.link}" target="_blank" class="article-down">立即下载</a>`;
+      }
+    }
+    // 评论列表
+    let comments = p.comments || [];
+    let commentHtml = comments.length > 0 ? comments.map(c=>`
+      <div class="comment-item"><span class="comment-name">${c.name}</span>${c.text} <span style="color:#444;font-size:10px;">${c.time}</span></div>
+    `).join("") : `<div class="comment-item" style="color:#666;">暂无评论，快来抢沙发～</div>`;
+    // 拼接文章HTML
+    item.innerHTML = `
+      <div class="article-title" onclick="toggleArticle(this)">
+        ${topTag}${p.title}
+        <span class="like-btn" onclick="event.stopPropagation();like(${p.id})">❤️ ${likeNum}</span>
+      </div>
+      <div class="article-meta">
+        <span class="article-cate">${p.cate}</span>
+        <span>${p.time}</span>
+      </div>
+      <div class="article-content">
+        ${p.content}
+        ${imgs}
+        ${downBtn}
+        <div class="comment-box">
+          <div class="comment-input">
+            <input id="comment_${p.id}" placeholder="说点什么吧...">
+            <button class="comment-btn" onclick="addComment(${p.id})">发送</button>
+          </div>
+          ${commentHtml}
+        </div>
+        ${adminBar}
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+// 分类筛选
+function filterCate(c){
+  currentCate = c;
+  document.querySelectorAll(".category-tag").forEach(t=>{
+    t.classList.toggle("active", t.innerText === c);
+  });
+  render();
+}
+
+// 后台管理核心函数
+function closeAllModal(){
+  document.querySelectorAll(".modal").forEach(m=>{
+    m.style.display = "none";
+  });
+}
+function showAdmin(){ 
+  closeAllModal(); 
+  document.getElementById("loginModal").style.display = "flex"; 
+}
+function closeModal(id){ 
+  document.getElementById(id).style.display = "none"; 
+}
+function adminLogin(){
+  const pwd = document.getElementById("loginPwd").value.trim();
+  if(pwd === ADMIN_PASSWORD){
+    isAdmin = true; 
+    alert("管理员登录成功！"); 
+    closeAllModal(); 
+    document.getElementById("adminMenuModal").style.display = "flex"; 
+    render(); // 重新渲染显示管理员操作
+  }else{
+    alert("管理员密码错误！"); 
+    document.getElementById("loginPwd").value = "";
+  }
+}
+
+// 从云数据库同步数据到本地（跨设备同步核心）
+async function syncCloudData(){
+  if(!db) return;
+  try{
+    // 拉取公告
+    const noticeRes = await db.collection("notice").doc("notice001").get();
+    if(noticeRes.data) localStorage.setItem("notice", noticeRes.data.content);
+    // 拉取LOGO
+    const logoRes = await db.collection("logo").doc("logo001").get();
+    if(logoRes.data) localStorage.setItem("logo", logoRes.data.url);
+    // 拉取广告
+    const adRes = await db.collection("ad").doc("ad001").get();
+    if(adRes.data){
+      localStorage.setItem("topAd", JSON.stringify(adRes.data.topAd||{}));
+      localStorage.setItem("middleAd", JSON.stringify(adRes.data.middleAd||{}));
+      localStorage.setItem("bottomAd", JSON.stringify(adRes.data.bottomAd||{}));
+    }
+    // 拉取轮播
+    const sliderRes = await db.collection("slider").doc("slider001").get();
+    if(sliderRes.data) localStorage.setItem("slider", JSON.stringify(sliderRes.data));
+    // 拉取文章
+    const postsRes = await db.collection("posts").doc("posts001").get();
+    if(postsRes.data) localStorage.setItem("posts", JSON.stringify(postsRes.data));
+    // 拉取音乐
+    const musicsRes = await db.collection("musics").doc("musics001").get();
+    if(musicsRes.data) localStorage.setItem("musics", JSON.stringify(musicsRes.data));
+    // 拉取点赞
+    const likesRes = await db.collection("likes").doc("like001").get();
+    if(likesRes.data) localStorage.setItem("likes", JSON.stringify(likesRes.data));
+    // 重新加载所有数据
+    loadNotice();loadLogo();loadSlider();loadAllAd();loadMusics();render();
+  }catch(e){
+    // 云同步失败不影响本地使用
+  }
+}
+
+// 页面初始化
+window.onload = function() {
+  addPV();
+  loadNotice();
+  loadLogo();
+  loadSlider();
+  loadAllAd();
+  loadMusics();
+  render();
+  audio.volume = 0.8;
+  // 同步云数据
+  syncCloudData();
+};
+</script>
+</body>
+</html>
